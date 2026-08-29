@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رويال ستور</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#050b14;
+color:#fff;
+font-family:Arial,Tahoma,sans-serif
+}
+.app{
+max-width:520px;
+margin:auto;
+padding:18px 15px 85px
+}
+header{
+display:flex;
+align-items:center;
+gap:10px;
+margin-bottom:20px
+}
+.logo{font-size:38px}
+.name{
+font-size:24px; 
+font-weight:bold
+}
+.sub{
+color:#8fa7bc;
+font-size:12px
+}
+.hero{
+padding:22px;
+border-radius:24px;
+background:linear-gradient(135deg,#071b2e,#093344);
+border:1px solid #18556b;
+margin-bottom:18px
+}
+.hero h1{
+margin:8px 0;
+font-size:24px
+}
+.hero p{
+color:#abc0d0;
+line-height:1.7;
+margin:0
+}
+.search{
+width:100%;
+padding:14px;
+border-radius:15px;
+background:#091725;
+border:1px solid #193951;
+color:#fff;
+margin-bottom:15px
+}
+.cats{
+display:flex;
+gap:8px;
+overflow:auto;
+margin-bottom:18px
+}
+.cat{
+white-space:nowrap;
+padding:10px 13px;
+border-radius:13px;
+background:#091725;
+border:1px solid #193951;
+color:#fff
+}
+.cat.on{
+background:#063b4c;
+border-color:#00d9ff
+}
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px
+}
+.card,.box,.order{
+background:#0b1929;
+border:1px solid #18364e;
+border-radius:19px;
+padding:16px
+}
+.icon{font-size:35px}
+.card h3{
+margin:9px 0
+}
+.card p{
+color:#91a8bb;
+font-size:13px;
+line-height:1.6;
+min-height:40px
+}
+.price{
+color:#55ddff;
+font-weight:bold;
+margin:10px 0
+}
+.btn{
+width:100%;
+padding:12px;
+border:0;
+border-radius:13px;
+background:linear-gradient(90deg,#00bfe8,#4be2ff);
+font-weight:bold;
+color:#00151c;
+cursor:pointer
+}
+.free{
+border-color:#80651c;
+background:linear-gradient(145deg,#18160b,#0b1929)
+}
+.free .price{
+color:#ffd45c
+}
+.page{display:none}
+.page.on{display:block}
+.back{
+background:none;
+border:0;
+color:#55ddff;
+font-size:16px;
+margin-bottom:15px;
+cursor:pointer
+}
+.option{
+display:flex;
+justify-content:space-between;
+padding:13px;
+margin:8px 0;
+border:1px solid #21445c;
+border-radius:13px;
+cursor:pointer
+}
+.option.on{
+background:#073647;
+border-color:#00d9ff
+}
+input,textarea{
+width:100%;
+padding:13px;
+border-radius:13px;
+background:#06111d;
+color:#fff;
+border:1px solid #21445c;
+margin:7px 0 12px
+}
+.notice{
+padding:14px;
+border-radius:14px;
+background:#082536;
+border:1px solid #15526a;
+line-height:1.8;
+margin:12px 0
+}
+.status{
+color:#55ddff;
+font-size:13px;
+margin-top:6px
+}
+.bottom{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:70px;
+max-width:520px;
+margin:auto;
+background:#050d17ee;
+border-top:1px solid #193951;
+display:flex;
+justify-content:space-around;
+align-items:center;
+backdrop-filter:blur(12px)
+}
+.nav{
+background:none;
+border:0;
+color:#8198aa;
+font-size:12px;
+cursor:pointer
+}
+.nav b{
+display:block;
+font-size:21px
+}
+.nav.on{
+color:#55ddff
+}
+.preview-img{
+width:100%;
+max-height:200px;
+object-fit:cover;
+border-radius:12px;
+margin:10px 0;
+border:1px solid #21445c
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="logo">👑</div>
+<div>
+<div class="name">رويال ستور</div>
+<div class="sub">متجرك الرقمي الملكي</div>
+</div>
+</header>
+<!-- الرئيسية -->
+<section id="الرئيسية" class="page on">
+<div class="hero">
+<div style="color:#55ddff">
+👑 أهلاً بك في رويال ستور
+</div>
+<h1>
+كل خدماتك الرقمية بمكان واحد
+</h1>
+<p>
+اشتراكات وأكواد وخدمات رقمية بتجربة بسيطة وسريعة.
+</p>
+</div>
+<input
+id="بحث"
+class="search"
+placeholder="🔎 ابحث عن منتج..."
+>
+<div class="cats">
+<button
+class="cat on"
+onclick="فلتر('الكل',this)">
+🔥 الكل
+</button>
+<button
+class="cat"
+onclick="فلتر('بلس',this)">
+📱 بلس
+</button>
+<button
+class="cat"
+onclick="فلتر('انستا',this)">
+📈 متابعين
+</button>
+<button
+class="cat"
+onclick="فلتر('نتفلكس',this)">
+🎬 نتفلكس
+</button>
+<button
+class="cat"
+onclick="فلتر('تيڤي',this)">
+📺 رويال تي ڤي
+</button>
+</div>
+<h2>
+🔥 المنتجات
+</h2>
+<div
+id="المنتجات"
+class="grid">
+</div>
+<h2>
+🎁 مجاني من رويال ستور
+</h2>
+<div class="card free">
+<div class="icon">
+🛡️
+</div>
+<h3>
+شهادات تثبيت تطبيقات بلس
+</h3>
+<p>
+شهادات تثبيت تطبيقات بلس متوفرة مجاناً.
+</p>
+<div class="price">
+مجاني
+</div>
+<button
+class="btn"
+onclick="مجاني('شهادات تثبيت تطبيقات بلس')">
+احصل عليها مجاناً
+</button>
+</div>
+<div
+class="card free"
+style="margin-top:12px">
+<div class="icon">
+📱
+</div>
+<h3>
+تطبيقات بلس مجانية
+</h3>
+<p>
+مجموعة من تطبيقات بلس المجانية.
+</p>
+<div class="price">
+مجاني
+</div>
+<button
+class="btn"
+onclick="مجاني('تطبيقات بلس مجانية')">
+عرض المجاني
+</button>
+</div>
+</section>
+<!-- صفحة المنتج -->
+<section
+id="المنتج"
+class="page">
+<button
+class="back"
+onclick="عرض('الرئيسية')">
+‹ رجوع
+</button>
+<div id="تفاصيل">
+</div>
+</section>
+<!-- الطلبات -->
+<section
+id="الطلبات"
+class="page">
+<h2>
+📦 طلباتي
+</h2>
+<div id="قائمة">
+</div>
+</section>
+<!-- الحساب -->
+<section
+id="الحساب"
+class="page">
+<h2>
+👤 حسابي
+</h2>
+<div class="box">
+<div style="font-size:45px">
+👑
+</div>
+<h3>
+مرحباً بك في رويال ستور
+</h3>
+<p style="color:#91a8bb">
+متجر رويال ستور الرقمي.
+</p>
+</div>
+</section>
+</div>
+<!-- القائمة السفلية -->
+<div class="bottom">
+<button
+class="nav on"
+onclick="تنقل('الرئيسية',this)">
+<b>🏠</b>
+الرئيسية
+</button>
+<button
+class="nav"
+onclick="تنقل('الطلبات',this)">
+<b>📦</b>
+طلباتي
+</button>
+<button
+class="nav"
+onclick="تنقل('الحساب',this)">
+<b>👤</b>
+حسابي
+</button>
+</div>
+<script>
+/* =========================
+   بيانات المنتجات
+========================= */
+const المنتجات=[
+{
+id:'بلس',
+رمز:'📱',
+اسم:'بلس للآيفون',
+وصف:'تفعيل فوري وضمان سنة.',
+باقات:[
+['كود واحد',15000],
+['كودين',25000]
+]
+},
+{
+id:'انستا',
+رمز:'📈',
+اسم:'متابعين إنستغرام',
+وصف:'من ألف متابع إلى مليون.',
+خدمة:true
+},
+{
+id:'نتفلكس',
+رمز:'🎬',
+اسم:'نتفلكس',
+وصف:'اشتراكات بأسعار مميزة.',
+باقات:[
+['شهر',5000],
+['3 أشهر',10000],
+['6 أشهر',20000]
+]
+},
+{
+id:'تيڤي',
+رمز:'📺',
+اسم:'رويال تي ڤي',
+وصف:'أفلام ومسلسلات ومباريات الدوري.',
+باقات:[
+['3 أشهر',10000],
+['6 أشهر',20000],
+['سنة',30000],
+['سنتين',40000]
+]
+}
+];
+/* =========================
+   إعدادات البوت
+========================= */
+const BOT_TOKEN='8663980831:AAGWuk03iPrULpZh6VlkAyPYN7ZHp3CEzlg';
+/*
+Chat ID الخاص بك
+*/
+const CHAT_ID='5927961624';
+/*
+رقم الماستر
+*/
+const رقمالماستر='917354831054';
+/* =========================
+   متغيرات
+========================= */
+let القسم='الكل';
+let الحالي=null;
+let اختيار=0;
+let الطلبات=
+JSON.parse(
+localStorage.getItem('royal_orders') || '[]'
+);
+/* =========================
+   السعر
+========================= */
+function سعر(n){
+return Number(n)
+.toLocaleString('en-US')+' د.ع';
+}
+/* =========================
+   رسم المنتجات
+========================= */
+function رسم(){
+let q=
+document
+.getElementById('بحث')
+.value
+.toLowerCase();
+document
+.getElementById('المنتجات')
+.innerHTML=
+المنتجات
+.filter(p=>
+(القسم==='الكل'||p.id===القسم)
+&&
+p.اسم.toLowerCase().includes(q)
+)
+.map(p=>`
+<div class="card">
+<div class="icon">
+${p.رمز}
+</div>
+<h3>
+${p.اسم}
+</h3>
+<p>
+${p.وصف}
+</p>
+<div class="price">
+${
+p.خدمة
+?
+'ألف متابع = '+سعر(1000)
+:
+سعر(p.باقات[0][1])
+}
+</div>
+<button
+class="btn"
+onclick="فتح('${p.id}')">
+شراء الآن
+</button>
+</div>
+`).join('');
+}
+/* =========================
+   فتح المنتج
+========================= */
+function فتح(id){
+الحالي=
+المنتجات.find(p=>p.id===id);
+اختيار=0;
+let خيارات;
+if(الحالي.خدمة){
+خيارات=`
+<label>
+الكمية بالألف
+</label>
+<input
+id="كمية"
+type="number"
+min="1"
+max="1000"
+value="1"
+>
+<label>
+رابط حساب إنستغرام
+</label>
+<input
+id="الرابط"
+placeholder="ضع رابط الحساب هنا"
+>
+<div class="notice">
+السعر:
+<b id="سعر">
+1,000 د.ع
+</b>
+</div>
+`;
+}else{
+خيارات=
+الحالي.باقات
+.map((b,i)=>`
+<div
+class="option ${i?'':'on'}"
+onclick="باقة(this,${i})">
+<span>
+${b[0]}
+</span>
+<b>
+${سعر(b[1])}
+</b>
+</div>
+`).join('');
+}
+document
+.getElementById('تفاصيل')
+.innerHTML=
+`
+<div class="box">
+<div class="icon">
+${الحالي.رمز}
+</div>
+<h2>
+${الحالي.اسم}
+</h2>
+<p>
+${الحالي.وصف}
+</p>
+${خيارات}
+<label>
+ملاحظات إضافية
+</label>
+<textarea
+id="ملاحظات"
+rows="3"
+placeholder="اكتب أي ملاحظة تخص طلبك..."
+></textarea>
+<button
+class="btn"
+onclick="شراء()">
+🛒 متابعة الشراء
+</button>
+</div>
+`;
+if(الحالي.خدمة){
+document
+.getElementById('كمية')
+.oninput=function(){
+let q=
+Math.max(
+1,
+Math.min(
+1000,
++this.value||1
+)
+);
+document
+.getElementById('سعر')
+.textContent=
+سعر(q*1000);
+};
+}
+عرض('المنتج');
+}
+/* =========================
+   اختيار الباقة
+========================= */
+function باقة(el,i){
+document
+.querySelectorAll('.option')
+.forEach(x=>
+x.classList.remove('on')
+);
+el.classList.add('on');
+اختيار=i;
+}
+/* =========================
+   متابعة الشراء
+========================= */
+function شراء(){
+let السعر;
+let الباقة;
+let رابطIG='';
+let ملاحظاتTxt=
+document
+.getElementById('ملاحظات')
+.value
+.trim();
+if(الحالي.خدمة){
+let q=
+Math.max(
+1,
+Math.min(
+1000,
++document.getElementById('كمية').value||1
+)
+);
+رابطIG=
+document
+.getElementById('الرابط')
+.value
+.trim();
+if(!رابطIG){
+alert(
+'يرجى إدخال رابط حساب إنستغرام'
+);
+return;
+}
+السعر=q*1000;
+الباقة=q+' ألف متابع';
+}else{
+الباقة=
+الحالي
+.باقات[اختيار][0];
+السعر=
+الحالي
+.باقات[اختيار][1];
+}
+let رقم=
+'RS-'+
+Math.floor(
+100000+
+Math.random()*900000
+);
+/* صفحة الدفع */
+document
+.getElementById('تفاصيل')
+.innerHTML=
+`
+<div class="box">
+<div class="icon">
+💳
+</div>
+<h2>
+إتمام الدفع
+</h2>
+<div class="notice">
+رقم الطلب:
+<b>
+${رقم}
+</b>
+<br>
+المنتج:
+<b>
+${الحالي.اسم}
+(${الباقة})
+</b>
+<br>
+المبلغ المطلوب:
+<b>
+${سعر(السعر)}
+</b>
+</div>
+<div class="notice">
+💳 التحويل عبر الماستركارد
+<br>
+رقم الماستر:
+<b
+style="color:#55ddff">
+${رقمالماستر}
+</b>
+<br><br>
+<button
+class="btn"
+onclick="نسخ()">
+نسخ رقم الماستر
+</button>
+</div>
+<p style="color:#9bb0c1">
+اختر صورة الوصل بعد إتمام التحويل:
+</p>
+<input
+type="file"
+id="صورةالوصل"
+accept="image/*"
+onchange="معاينةالصورة(event)"
+>
+<div id="مكانالمعاينة">
+</div>
+<button
+class="btn"
+onclick="تأكيد(
+'${رقم}',
+'${السعر}',
+'${الباقة}',
+'${رابطIG}',
+'${ملاحظاتTxt}'
+)">
+📤 إرسال الطلب والـوصل
+</button>
+</div>
+`;
+}
+/* =========================
+   نسخ الماستر
+========================= */
+function نسخ(){
+if(navigator.clipboard){
+navigator.clipboard
+.writeText(رقمالماستر);
+}
+alert(
+'تم نسخ رقم الماستر بنجاح: '+
+رقمالماستر
+);
+}
+/* =========================
+   معاينة الوصل
+========================= */
+function معاينةالصورة(event){
+let file=
+event.target.files[0];
+if(!file)return;
+let reader=
+new FileReader();
+reader.onload=function(e){
+document
+.getElementById('مكانالمعاينة')
+.innerHTML=
+`
+<img
+src="${e.target.result}"
+class="preview-img"
+alt="معاينة الوصل"
+>
+`;
+};
+reader.readAsDataURL(file);
+}
+/* =========================
+   إرسال الطلب للبوت
+========================= */
+async function تأكيد(
+رقم,
+السعر,
+الباقة,
+رابطIG,
+ملاحظاتTxt
+){
+let fileInput=
+document.getElementById('صورةالوصل');
+let file=
+fileInput &&
+fileInput.files &&
+fileInput.files[0]
+?
+fileInput.files[0]
+:
+null;
+let تفاصيلالطلب=
+`🛒 طلب جديد من رويال ستور
+رقم الطلب: ${رقم}
+المنتج: ${الحالي.اسم}
+الباقة: ${الباقة}
+السعر: ${سعر(السعر)}
+${رابطIG ? 'الرابط: '+رابطIG+'\n' : ''}
+${ملاحظاتTxt ? 'ملاحظات: '+ملاحظاتTxt : ''}`;
+/* حفظ الطلب */
+الطلبات.unshift({
+رقم:رقم,
+منتج:الحالي.اسم,
+باقة:الباقة,
+سعر:+السعر,
+رابط:رابطIG,
+ملاحظات:ملاحظاتTxt,
+حالة:'تم إرسال الطلب للمدير 👑'
+});
+localStorage.setItem(
+'royal_orders',
+JSON.stringify(الطلبات)
+);
+/* فحص التوكن */
+if(
+!BOT_TOKEN ||
+BOT_TOKEN==='PUT_NEW_BOT_TOKEN_HERE'
+){
+alert(
+'⚠️ ضع توكن البوت الجديد داخل BOT_TOKEN أولاً.'
+);
+return;
+}
+/* منع الضغط المتكرر */
+let buttons=
+document.querySelectorAll('.btn');
+buttons.forEach(b=>{
+b.disabled=true;
+});
+try{
+let api=
+`https://api.telegram.org/bot${BOT_TOKEN}/`;
+/* إذا توجد صورة */
+if(file){
+let form=
+new FormData();
+form.append(
+'chat_id',
+CHAT_ID
+);
+form.append(
+'photo',
+file
+);
+form.append(
+'caption',
+تفاصيلالطلب
+);
+let response=
+await fetch(
+api+'sendPhoto',
+{
+method:'POST',
+body:form
+}
+);
+if(!response.ok){
+throw new Error(
+'فشل إرسال الصورة'
+);
+}
+/* إذا لا توجد صورة */
+}else{
+let response=
+await fetch(
+api+'sendMessage',
+{
+method:'POST',
+headers:{
+'Content-Type':
+'application/json'
+},
+body:JSON.stringify({
+chat_id:CHAT_ID,
+text:تفاصيلالطلب
+})
+}
+);
+if(!response.ok){
+throw new Error(
+'فشل إرسال الرسالة'
+);
+}
+}
+alert(
+'✅ تم إرسال الطلب والـوصل إلى رويال ستور'
+);
+عرضالطلبات();
+تنقل(
+'الطلبات',
+document.querySelectorAll('.nav')[1]
+);
+}catch(error){
+console.error(error);
+alert(
+'❌ تعذر إرسال الطلب. تأكد من توكن البوت واتصال الإنترنت.'
+);
+buttons.forEach(b=>{
+b.disabled=false;
+});
+}
+}
+/* =========================
+   عرض الطلبات
+========================= */
+function عرضالطلبات(){
+let القائمة=
+document.getElementById('قائمة');
+if(!الطلبات.length){
+القائمة.innerHTML=
+`
+<div
+class="box"
+style="text-align:center;color:#91a8bb">
+لا توجد طلبات حتى الآن 👑
+</div>
+`;
+return;
+}
+القائمة.innerHTML=
+الطلبات
+.map(o=>`
+<div class="order">
+<b>
+${o.منتج}
+</b>
+<br>
+<span
+style="color:#9bb0c1">
+${o.باقة}
+—
+${سعر(o.سعر)}
+</span>
+${
+o.رابط
+?
+`
+<br>
+<small
+style="color:#55ddff">
+الرابط:
+${o.رابط}
+</small>
+`
+:
+''
+}
+${
+o.ملاحظات
+?
+`
+<br>
+<small
+style="color:#ffd45c">
+ملاحظات:
+${o.ملاحظات}
+</small>
+`
+:
+''
+}
+<p class="status">
+${o.حالة}
+</p>
+<small
+style="color:#8fa7bc">
+رقم الطلب:
+${o.رقم}
+</small>
+</div>
+`)
+.join('');
+}
+/* =========================
+   المجاني
+========================= */
+function مجاني(اسم){
+alert(
+'🎁 '+
+اسم+
+' مجانية. سيتم إضافة رابط التحميل/التثبيت هنا.'
+);
+}
+/* =========================
+   عرض الصفحات
+========================= */
+function عرض(id){
+document
+.querySelectorAll('.page')
+.forEach(x=>
+x.classList.remove('on')
+);
+document
+.getElementById(id)
+.classList.add('on');
+scrollTo(0,0);
+}
+/* =========================
+   التنقل
+========================= */
+function تنقل(id,زر){
+عرض(id);
+document
+.querySelectorAll('.nav')
+.forEach(x=>
+x.classList.remove('on')
+);
+زر.classList.add('on');
+if(id==='الطلبات'){
+عرضالطلبات();
+}
+}
+/* =========================
+   فلترة المنتجات
+========================= */
+function فلتر(c,زر){
+القسم=c;
+document
+.querySelectorAll('.cat')
+.forEach(x=>
+x.classList.remove('on')
+);
+زر.classList.add('on');
+رسم();
+}
+/* =========================
+   تشغيل
+========================= */
+document
+.getElementById('بحث')
+.oninput=رسم;
+رسم();
+عرضالطلبات();
+</script>
+</body>
+</html>
